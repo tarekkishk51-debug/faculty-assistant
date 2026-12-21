@@ -7,6 +7,7 @@ from app import errors_http, schemas
 from app.core.config import Settings
 from app.deps import get_assistant, get_requests
 from app.providers.llm import LLMProvider
+from app.routes_documents import router as documents_router
 from app.services.assistant import Assistant
 from app.services.requests import Requests
 
@@ -23,6 +24,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Faculty Assistant", lifespan=lifespan)
 errors_http.register(app)
+app.include_router(documents_router)
 
 
 @app.get("/health")
